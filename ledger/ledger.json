@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "requirements": [
+    {
+      "id": "REQ-SEOS-001",
+      "title": "Governance, roles and templates are present and readable by coding agents",
+      "status": "TESTING",
+      "owner": "solution-architect",
+      "risk": "T1",
+      "design": "docs/design/seos-core.md",
+      "decisions": [
+        "ADR-0001",
+        "ADR-0002"
+      ],
+      "acceptance": [
+        "AGENTS.md defines gates G0-G7, roles, coordination, /unslop, ledger and readiness rules",
+        "All 11 roles have Responsibilities, Boundaries, Deliverables and Approval conditions",
+        "CLAUDE.md imports AGENTS.md",
+        "seos.py docs fails when a required file or role section is missing"
+      ],
+      "approved_by": "builder-self-review (no independent reviewer yet)",
+      "integrated": false,
+      "production_ready": false,
+      "tests": [
+        "tests/test_seos.py"
+      ]
+    },
+    {
+      "id": "REQ-SEOS-002",
+      "title": "Designer-led process is enforced for T1/T2 work",
+      "status": "TESTING",
+      "owner": "solution-architect",
+      "risk": "T1",
+      "design": "docs/design/seos-core.md",
+      "decisions": [
+        "ADR-0001",
+        "ADR-0002"
+      ],
+      "acceptance": [
+        "A T1/T2 implementation task cannot be IN_PROGRESS or DONE while its requirement is below APPROVED",
+        "Two IN_PROGRESS tasks cannot own the same file",
+        "DONE tasks require tests or a waiver, evidence and a structured task report",
+        "DESIGNED needs acceptance criteria and a design document; unaccepted ADRs block APPROVED"
+      ],
+      "approved_by": "builder-self-review (no independent reviewer yet)",
+      "integrated": false,
+      "production_ready": false,
+      "tests": [
+        "tests/test_seos.py"
+      ]
+    },
+    {
+      "id": "REQ-SEOS-003",
+      "title": "/unslop skill with audit, remediation and verification modes plus a read-only scanner",
+      "status": "TESTING",
+      "owner": "solution-architect",
+      "risk": "T1",
+      "design": "docs/design/seos-core.md",
+      "decisions": [
+        "ADR-0001",
+        "ADR-0002"
+      ],
+      "acceptance": [
+        "Skill has valid metadata and documents the three modes and operating rules",
+        "Scanner reports empty handlers, hardcoded credentials, TODO markers, mock data and local URLs",
+        "Scanner never modifies files and can fail CI on a chosen severity"
+      ],
+      "approved_by": "builder-self-review (no independent reviewer yet)",
+      "integrated": false,
+      "production_ready": false,
+      "tests": [
+        "tests/test_seos.py"
+      ]
+    },
+    {
+      "id": "REQ-SEOS-004",
+      "title": "Automated quality gates with truthful exit codes",
+      "status": "TESTING",
+      "owner": "solution-architect",
+      "risk": "T1",
+      "design": "docs/design/seos-core.md",
+      "decisions": [
+        "ADR-0001",
+        "ADR-0002"
+      ],
+      "acceptance": [
+        "seos.py all runs docs, skills, ledger, tasks, decisions and readiness gates",
+        "Any FAIL yields exit code 1; WARN does not unless --release",
+        "Release mode fails on unchecked readiness items and proposed ADRs"
+      ],
+      "approved_by": "builder-self-review (no independent reviewer yet)",
+      "integrated": false,
+      "production_ready": false,
+      "tests": [
+        "tests/test_seos.py"
+      ]
+    },
+    {
+      "id": "REQ-SEOS-005",
+      "title": "Completion ledger and evidence-based report",
+      "status": "TESTING",
+      "owner": "solution-architect",
+      "risk": "T1",
+      "design": "docs/design/seos-core.md",
+      "decisions": [
+        "ADR-0001",
+        "ADR-0002"
+      ],
+      "acceptance": [
+        "Ledger statuses follow the 10-state model with required fields per status",
+        "VERIFIED needs evidence and an independent verified_by",
+        "Report separates implemented, tested, integrated, verified and production-ready counts"
+      ],
+      "approved_by": "builder-self-review (no independent reviewer yet)",
+      "integrated": false,
+      "production_ready": false,
+      "tests": [
+        "tests/test_seos.py"
+      ]
+    },
+    {
+      "id": "REQ-SEOS-006",
+      "title": "CI runs the gates, tests and scanner",
+      "status": "IMPLEMENTED",
+      "owner": "solution-architect",
+      "risk": "T1",
+      "design": "docs/design/seos-core.md",
+      "decisions": [
+        "ADR-0001",
+        "ADR-0002"
+      ],
+      "acceptance": [
+        "Workflow runs seos.py all, the unit tests and unslop_scan.py --fail-on high on push and pull request",
+        "Workflow succeeds on GitHub (NOT yet demonstrated: repository has not been pushed)"
+      ],
+      "approved_by": "builder-self-review (no independent reviewer yet)",
+      "integrated": false,
+      "production_ready": false,
+      "tests": []
+    },
+    {
+      "id": "REQ-SEOS-007",
+      "title": "Reusable across stacks and installable without overwriting files",
+      "status": "TESTING",
+      "owner": "solution-architect",
+      "risk": "T1",
+      "design": "docs/design/seos-core.md",
+      "decisions": [
+        "ADR-0001",
+        "ADR-0002"
+      ],
+      "acceptance": [
+        "Governance contains no stack-specific assumptions; adapters supply stack commands",
+        "install.py never overwrites existing files and writes AGENTS.seos.md/CLAUDE.seos.md when they exist",
+        "install.py --dry-run writes nothing"
+      ],
+      "approved_by": "builder-self-review (no independent reviewer yet)",
+      "integrated": false,
+      "production_ready": false,
+      "tests": [
+        "tests/test_seos.py"
+      ]
+    }
+  ]
+}

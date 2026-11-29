@@ -1,0 +1,123 @@
+{
+  "framework_version": "1.0.0",
+  "adapter": "generic",
+  "roles": [
+    {
+      "id": "product-analyst",
+      "name": "Product Analyst"
+    },
+    {
+      "id": "requirements-engineer",
+      "name": "Requirements Engineer"
+    },
+    {
+      "id": "solution-architect",
+      "name": "Solution Architect"
+    },
+    {
+      "id": "ui-ux-designer",
+      "name": "UI/UX Designer"
+    },
+    {
+      "id": "database-architect",
+      "name": "Database Architect"
+    },
+    {
+      "id": "implementation-engineer",
+      "name": "Implementation Engineer"
+    },
+    {
+      "id": "integration-engineer",
+      "name": "Integration Engineer"
+    },
+    {
+      "id": "security-engineer",
+      "name": "Security Engineer"
+    },
+    {
+      "id": "qa-engineer",
+      "name": "QA Engineer"
+    },
+    {
+      "id": "release-engineer",
+      "name": "Release Engineer"
+    },
+    {
+      "id": "engineering-auditor",
+      "name": "Engineering Auditor"
+    }
+  ],
+  "gates": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7"
+  ],
+  "paths": {
+    "ledger": "ledger/ledger.json",
+    "tasks": "tasks",
+    "reports": "tasks/reports",
+    "decisions": "docs/decisions",
+    "design": "docs/design",
+    "skills": ".claude/skills",
+    "readiness": "docs/production-readiness.md",
+    "roles": "roles"
+  },
+  "required_files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/process.md",
+    "docs/install.md",
+    "docs/customization.md",
+    "docs/workflow-example.md",
+    "docs/production-readiness.md",
+    "templates/discovery.md",
+    "templates/prd.md",
+    "templates/srs.md",
+    "templates/design.md",
+    "templates/adr.md",
+    "templates/task.md",
+    "templates/task-report.md",
+    "templates/threat-model.md",
+    "templates/production-readiness.md",
+    "ledger/ledger.json",
+    "scripts/seos.py",
+    "scripts/unslop_scan.py",
+    "scripts/install.py",
+    ".github/workflows/seos.yml",
+    ".claude/commands/unslop.md",
+    ".claude/commands/seos-check.md"
+  ],
+  "role_sections": [
+    "Responsibilities",
+    "Boundaries",
+    "Deliverables",
+    "Approval conditions"
+  ],
+  "report_sections": [
+    "Objective",
+    "Files inspected",
+    "Files changed",
+    "Decisions made",
+    "Tests executed",
+    "Test results",
+    "Known limitations",
+    "Remaining dependencies",
+    "Evidence"
+  ],
+  "scan_ignore": [
+    ".git",
+    "node_modules",
+    ".venv",
+    "venv",
+    "__pycache__",
+    "vendor",
+    "dist",
+    "build",
+    ".next"
+  ]
+}
