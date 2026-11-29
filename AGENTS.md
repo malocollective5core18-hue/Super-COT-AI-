@@ -64,3 +64,6 @@ Rewrite the repository without need; produce documents without mechanisms; claim
 
 ## 11. Stack neutrality
 This governance assumes no language, framework, database or host. Stack specifics live in `adapters/` and are selected via `adapter` in `.ai-seos/config.json`.
+
+## Agent skills and commands
+Focused, reusable workflows live in `.claude/skills/` with command wrappers in `.claude/commands/`; read the relevant `SKILL.md` when using one. These workflows are subordinate to this file, role boundaries, task ownership, ledger approval, and evidence rules. `CLAUDE.md` lists the available skills and commands.

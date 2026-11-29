@@ -160,6 +160,28 @@
       "tests": [
         "tests/test_seos.py"
       ]
+    },
+    {
+      "id": "REQ-SEOS-008",
+      "title": "Reusable agent skills and commands cover core AI-SEOS workflows",
+      "status": "APPROVED",
+      "owner": "solution-architect",
+      "risk": "T1",
+      "design": "docs/design/agent-skills.md",
+      "decisions": [],
+      "acceptance": [
+        "Eight focused skills are added for role-switch, new-requirement, code-review, integration-check, security-review, release-checklist, conflict-resolver, and project-bootstrap; each has valid name/description frontmatter, actionable rules, role boundaries, and honest evidence reporting",
+        "Twelve requested command files exist for the eight new skills, design-first, task-report, completion-audit, and seos-status",
+        "CLAUDE.md inventories the skills and commands, and AGENTS.md points agents to the skill collection",
+        "Workflows respect approved design, task file ownership, independent auditor, integration evidence, release evidence, and no-overwrite installation rules",
+        "python3 scripts/seos.py all passes"
+      ],
+      "approved_by": "human:requesting-user",
+      "integrated": false,
+      "production_ready": false,
+      "tests": [
+        "scripts/seos.py"
+      ]
     }
   ]
 }
