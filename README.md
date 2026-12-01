@@ -23,7 +23,7 @@ Add to another project without overwriting anything: `python3 scripts/install.py
 | `ledger/ledger.json` | Requirement ledger (single source of truth) |
 | `tasks/`, `tasks/reports/` | Task ownership and structured reports |
 | `docs/decisions/` | Architecture decision records |
-| `.claude/skills/`, `.claude/commands/` | `unslop`, `design-first`, `task-report`, `completion-audit`; `/unslop`, `/seos-check` |
+| `.claude/skills/`, `.claude/commands/` | Reusable workflows including `django-migration-safety`; `/django-migration-safety` invokes the Django/PostgreSQL migration recovery procedure |
 | `scripts/` | `seos.py` gates and report, `unslop_scan.py`, `install.py` |
 | `adapters/` | Stack-specific commands (generic, Django, Laravel, Node/React) |
 | `.github/workflows/seos.yml` | CI |

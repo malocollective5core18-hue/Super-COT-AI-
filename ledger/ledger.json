@@ -182,6 +182,41 @@
       "tests": [
         "scripts/seos.py"
       ]
+    },
+    {
+      "id": "REQ-SEOS-009",
+      "title": "Django migration drift is investigated and repaired without risking production data",
+      "status": "TESTING",
+      "owner": "implementation-engineer",
+      "risk": "T1",
+      "design": "docs/design/django-migration-safety.md",
+      "decisions": [],
+      "acceptance": [
+        "A reusable skill covers historical migration state, schema inspection, tenant enumeration, semantic defaults/constraints, and fail-closed behavior",
+        "Recovery guidance requires disposable PostgreSQL scenarios for fresh, existing, partial, mismatch, history, rollback, preservation, and idempotency behavior",
+        "Deployment guidance distinguishes build/start/pre-deploy phases and repository Blueprint files from active dashboard configuration",
+        "Production access, destructive schema actions, blind fake migrations, and deployment remain unauthorized without explicit approval",
+        "The skill and command are discoverable from project guidance and pass AI-SEOS quality gates"
+      ],
+      "approved_by": "human:requesting-user",
+      "integrated": false,
+      "production_ready": false,
+      "tests": [
+        "scripts/seos.py",
+        "tests/test_seos.py"
+      ],
+      "evidence": [
+        {
+          "type": "command",
+          "ref": "python3 scripts/seos.py all",
+          "note": "All gates passed with one existing readiness warning about unverified GitHub CI."
+        },
+        {
+          "type": "command",
+          "ref": "python3 -m unittest discover tests",
+          "note": "35 tests passed."
+        }
+      ]
     }
   ]
 }
